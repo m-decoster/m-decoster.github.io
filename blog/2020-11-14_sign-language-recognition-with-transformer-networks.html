@@ -85,15 +85,15 @@ individual frames of the video, a sequential processing module, and a classifier
 <li>Video Transformer Network (VTN): a ResNet feature extractor followed by a transformer</li>
 <li>Multi-modal Transformer Network (MTN): an OpenPose feature extractor and ResNet feature extractor followed by a transformer</li>
 </ul>
-<p>OpenPose<sup class="footnote-reference"><a href="#1">1</a></sup> is a system that is able to extract human pose from input images. This is a powerful feature extraction approach for problems
+<p>OpenPose<sup class="footnote-reference" id="fnref-1-1"><a href="#fn-1">1</a></sup> is a system that is able to extract human pose from input images. This is a powerful feature extraction approach for problems
 such as action, gesture, and sign language recognition. By extracting human pose, background noise can easily be removed. By normalizing poses,
 the distance of the subject to the camera and other factors can also be accounted for.</p>
-<p><img src="../assets/openpose.png" alt="Example of OpenPose output" />
-<em>OpenPose outputs coordinates and confidence values of keypoints of the human body.<sup class="footnote-reference"><a href="#2">2</a></sup></em></p>
+<p><img src="../assets/openpose.png" alt="Example of OpenPose output: a stick figure of the upper body, with separate keypoint skeletons for the face and both hands" />
+<em>OpenPose outputs coordinates and confidence values of keypoints of the human body.<sup class="footnote-reference" id="fnref-2-1"><a href="#fn-2">2</a></sup></em></p>
 <p>LSTMs, or Long Short-Term Memory networks, are a form of recurrent neural networks that are able to process sequences. I won't go into detail here because there
 are plenty of informative resources on LSTMs. The main thing to remember is that these networks are very good at processing sequential data as they keep a hidden state that functions
 as a memory cell.</p>
-<p>Transformers are a more recent sequence processing architecture, introduced in 2017 by Vaswani et al.<sup class="footnote-reference"><a href="#3">3</a></sup>
+<p>Transformers are a more recent sequence processing architecture, introduced in 2017 by Vaswani et al.<sup class="footnote-reference" id="fnref-3-1"><a href="#fn-3">3</a></sup>
 The transformer architecture uses multi-head attention, which means that multiple attention calculations are performed in parallel.
 Attention itself is based on three input tensors: the query, key, and value. The query and key are used to create a mask, to which
 the softmax operation is applied. This mask is used to <em>attend</em> to certain regions of the value. In this way, the neural network can learn
@@ -102,8 +102,8 @@ In the traditional transformer, there is both an encoder and a decoder, and the 
 in this work, query, key and value are all computed from the input features; the encoder-decoder architecture is not needed for this problem.
 For an in-depth explanation of the transformer architecture I heartily recommend reading through <a href="http://nlp.seas.harvard.edu/2018/04/03/attention.html">this explanatory notebook</a>.</p>
 <p><img src="../assets/multiheadattention.png" alt="A single multi-head attention layer with two heads" />
-<em>A 2-head attention layer applies attention twice, in parallel, and processes the outputs of both heads after concatenation.<sup class="footnote-reference"><a href="#2">2</a></sup></em></p>
-<p>Introduced in 2019 by Kozlov et al.<sup class="footnote-reference"><a href="#4">4</a></sup>, Video Transformer Networks (VTNs) use a 2D Convolutional Neural Network (CNN) as a feature extractor
+<em>A 2-head attention layer applies attention twice, in parallel, and processes the outputs of both heads after concatenation.<sup class="footnote-reference" id="fnref-2-2"><a href="#fn-2">2</a></sup></em></p>
+<p>Introduced in 2019 by Kozlov et al.<sup class="footnote-reference" id="fnref-4-1"><a href="#fn-4">4</a></sup>, Video Transformer Networks (VTNs) use a 2D Convolutional Neural Network (CNN) as a feature extractor
 for individual frames, followed by several multi-head attention layers for sequence processing. While the resulting accuracy on benchmark datasets is lower than that of  competing
 3D CNN architectures, the VTN uses fewer parameters. This is especially useful for a problem like sign language recognition, where overfitting
 lurks around every corner because of the small dataset sizes. The promising results of Kozlov et al. using this network architecture on action recognition tasks,
@@ -118,8 +118,8 @@ to improve performance of networks using OpenPose as a feature extractor.</p>
 <p>In the end, the best result was achieved with both feature types: for 100 signs, we achieved a top-1 accuracy of 74.4% on 100 classes. For a suggestion system,
 the top-5 accuracy is also interesting (this is the percentage of times the correct value was in the top-5 of predictions of the neural network); this was 89.81%.
 In other words, in almost 90% of the cases, the correct gloss is in the network's first five guesses. Important note: that is, if the given sign is part of the vocabulary, of course.</p>
-<p><img src="../assets/learningcurve.png" alt="A learning curve for the MTN model" />
-<em>Having access to more labeled data would allow the MTN to achieve even higher accuracy.<sup class="footnote-reference"><a href="#2">2</a></sup></em></p>
+<p><img src="../assets/learningcurve.png" alt="Learning curve of the MTN model: training accuracy stays near 100%, and validation accuracy rises in a straight line from 0% to about 74% as the number of training samples grows to 13,000" />
+<em>Having access to more labeled data would allow the MTN to achieve even higher accuracy.<sup class="footnote-reference" id="fnref-2-3"><a href="#fn-2">2</a></sup></em></p>
 <p>As part of the evaluation of our model, we visualized a learning curve. This figure clearly indicates
 that having access to more labeled data would lead to better performance,
 and, extrapolating, the model would reach very high accuracy with twice the data.
@@ -131,17 +131,17 @@ supporting annotators of sign language corpora is an important research goal.</p
 <p>This work focused on isolated sign recognition with a limited dataset originating from sign language corpora: signs were cut from a conversation.
 The main remaining challenge in the domain of isolated sign recognition according to us is the recognition of non-lexical signs and scaling up to larger vocabularies.</p>
 <h3>References</h3>
-<div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
-<p>Cao, Z., Hidalgo, G., Simon, T., Wei, S. E., &amp; Sheikh, Y. (2018). OpenPose: realtime multi-person 2D pose estimation using Part Affinity Fields. arXiv preprint arXiv:1812.08008.</p>
+<div class="footnote-definition" id="fn-1"><sup class="footnote-definition-label">1</sup>
+<p>Cao, Z., Hidalgo, G., Simon, T., Wei, S. E., &amp; Sheikh, Y. (2018). OpenPose: realtime multi-person 2D pose estimation using Part Affinity Fields. arXiv preprint arXiv:1812.08008. <a href="#fnref-1-1">[Back to text]</a></p>
 </div>
-<div class="footnote-definition" id="2"><sup class="footnote-definition-label">2</sup>
-<p>De Coster, M., Van Herreweghe, M., &amp; Dambre, J. (2020). Sign language recognition with transformer networks. In 12th International Conference on Language Resources and Evaluation.</p>
+<div class="footnote-definition" id="fn-2"><sup class="footnote-definition-label">2</sup>
+<p>De Coster, M., Van Herreweghe, M., &amp; Dambre, J. (2020). Sign language recognition with transformer networks. In 12th International Conference on Language Resources and Evaluation. <a href="#fnref-2-1">[Back to text (1)]</a> <a href="#fnref-2-2">[Back to text (2)]</a> <a href="#fnref-2-3">[Back to text (3)]</a></p>
 </div>
-<div class="footnote-definition" id="3"><sup class="footnote-definition-label">3</sup>
-<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... &amp; Polosukhin, I. (2017). Attention is all you need. In Advances in neural information processing systems (pp. 5998-6008).</p>
+<div class="footnote-definition" id="fn-3"><sup class="footnote-definition-label">3</sup>
+<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... &amp; Polosukhin, I. (2017). Attention is all you need. In Advances in neural information processing systems (pp. 5998-6008). <a href="#fnref-3-1">[Back to text]</a></p>
 </div>
-<div class="footnote-definition" id="4"><sup class="footnote-definition-label">4</sup>
-<p>Kozlov, A., Andronov, V., &amp; Gritsenko, Y. (2020, March). Lightweight network architecture for real-time action recognition. In Proceedings of the 35th Annual ACM Symposium on Applied Computing (pp. 2074-2080).</p>
+<div class="footnote-definition" id="fn-4"><sup class="footnote-definition-label">4</sup>
+<p>Kozlov, A., Andronov, V., &amp; Gritsenko, Y. (2020, March). Lightweight network architecture for real-time action recognition. In Proceedings of the 35th Annual ACM Symposium on Applied Computing (pp. 2074-2080). <a href="#fnref-4-1">[Back to text]</a></p>
 </div>
 
 </article>

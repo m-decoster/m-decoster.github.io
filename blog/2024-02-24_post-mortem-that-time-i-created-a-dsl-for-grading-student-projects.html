@@ -48,10 +48,10 @@
     <h2>Post-mortem: that time I created a DSL for grading student projects</h2>
     <p class="post-preview-date">24 February 2024</p>
     <p>In an academic setting, we aim to grade student projects as objectively as possible. In the Master of Computer Science Engineering program at Ghent University, the machine learning course traditionally featured a significant project component contributing to the final grade. Throughout the course, students delivered three interim presentations, each evaluated by three assessors: the professor and two teaching assistants (TAs). To ensure consistency and fairness, we implemented a rubric system where assessors delineated specific criteria. To streamline the assessment process, we automated the process using a custom built tool, which also included a Domain Specific Language (DSL).</p>
-<p><img src="../assets/themis.jpg" alt="img" />
+<p><img src="../assets/themis.jpg" alt="AI-generated illustration of the goddess Themis, blindfolded and wearing a laurel crown, with a sword in one hand and a balance scale in the other" />
 <em>The grading tool was aptly named after the ancient Greek goddess of justice, Themis (here, envisioned by Bing Copilot Designer).</em></p>
 <p>To enhance efficiency during live grading sessions and eliminate the need for manual data entry, I created a web application. This application leverages a Spring and PostgreSQL backend (utilizing Hibernate ORM) alongside an Angular frontend. These technologies were chosen based on my familiarity with them as a software engineer. The interface allows for project creation and rubric setup, empowering assessors to efficiently evaluate student work during presentations. For instance:</p>
-<p><img src="../assets/themis_rubric.png" alt="img" /></p>
+<p><img src="../assets/themis_rubric.png" alt="Screenshot of the grading tool: the criterion &quot;Validation approach&quot; has two rubrics, &quot;Splitting and validation&quot; and &quot;Avoid data leakage&quot;, each with a list of possible levels such as &quot;Not mentioned&quot;, &quot;Wrong&quot; and &quot;Correct&quot;" /></p>
 <p>After grading, a score overview for the different groups is automatically generated. This score overview is generated based on the criteria that the evaluators have selected.
 The professor and TAs assigned weights to every criterion a priori.</p>
 <p>Following assessment, an automatic score overview for different student groups is generated according to the predefined criteria and weights assigned by the professor and TAs.</p>

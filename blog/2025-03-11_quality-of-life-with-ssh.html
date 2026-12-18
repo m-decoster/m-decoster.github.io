@@ -56,7 +56,7 @@
 </ul>
 <h3>The set-up</h3>
 <p>The robot set-up I most recently worked on has a router (we'll give it the hostname <code>router</code>) and a mini-PC connected to the router via ethernet (we'll give it the hostname <code>brain</code>, because it's where the robot application code is run.) We connect to <code>router</code> from our personal workstation over Wi-Fi. Let's assume everything is running Ubuntu 24.</p>
-<p><img src="../assets/ssh_diagram.svg" alt="diagram of setup" /></p>
+<p><img src="../assets/ssh_diagram.svg" alt="Diagram of the setup: the workstation connects to router over Wi-Fi, and router connects to brain over Ethernet" /></p>
 <p>Let's say <code>router</code> is at the address 10.10.120.1 and <code>brain</code> at 10.10.42.57 (on <code>router</code>'s network). We have an account <code>user</code> on both computers.</p>
 <h3>SSH configuration file</h3>
 <p>The first step is to set up an SSH configuration file, typically stored in <code>~/.ssh/config</code>.

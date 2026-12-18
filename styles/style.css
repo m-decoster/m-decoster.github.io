@@ -267,17 +267,24 @@ pre {
     }
 }
 
+/* The card, its link and its contents fill the full height of the grid row,
+   so the destination label can sit at the bottom of every card. */
 .project-card {
-    display: block;
+    display: flex;
     border: 1px solid var(--separator-color);
     border-radius: 5px;
 }
 
 .project-card a {
+    display: flex;
+    flex: 1;
     color: var(--text-color);
 }
 
 .project-card-contents {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     margin-left: 1em;
     margin-right: 1em;
     margin-top: 0.5em;
@@ -290,4 +297,14 @@ pre {
 
 .project-card-contents p {
     font-weight: 500;
+    /* Flex items do not collapse margins, so the heading margin alone sets the gap. */
+    margin-top: 0;
+}
+
+/* Where a project card leads, for example "Code on GitHub". */
+.project-card-contents p.project-card-destination {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: var(--sidenote-color);
 }

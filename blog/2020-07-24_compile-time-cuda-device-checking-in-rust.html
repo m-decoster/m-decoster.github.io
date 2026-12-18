@@ -53,7 +53,7 @@ Trying to perform operations on data on separate CUDA devices in <a href="https:
 <p>The deep learning framework PyTorch is becoming <a href="https://thegradient.pub/state-of-ml-frameworks-2019-pytorch-dominates-research-tensorflow-dominates-industry/">more and more popular</a>.
 It's a great framework, and my current personal favourite.
 When writing PyTorch code, however, it is easy to make small mistakes that cause runtime errors.
-You could for example forget a <code>.to(device)</code> call<a href="#footnote1" id="footnote1text"><sup>1</sup></a>.
+You could for example forget a <code>.to(device)</code> call<sup class="footnote-reference" id="fnref-1-1"><a href="#fn-1">1</a></sup>.
 This bug is usually quickly found during testing and little more than an annoyance.
 However, you can actually find and avoid these bugs at compile time with const generics.</p>
 <p>For this experiment, I am going to use the Rust programming language. Specifically,
@@ -217,7 +217,7 @@ Python is and will remain the primary language for deep learning for quite some 
 <blockquote>
 It's ripe for experimentation, but the ecosystem isn't very complete yet.
 </blockquote>
-<p>Your main PyTorch code will likely see little to no performance benefit from using Rust instead of Python<a href="#footnote2" id="footnote2text"><sup>2</sup></a>,
+<p>Your main PyTorch code will likely see little to no performance benefit from using Rust instead of Python<sup class="footnote-reference" id="fnref-2-1"><a href="#fn-2">2</a></sup>,
 and experimentation in Python is simply far faster and easier. The eco-system is built around
 Python.</p>
 <p>But let's say this piqued your interest in Rust. Where could you implement Rust into your deep learning pipeline?
@@ -225,8 +225,12 @@ In your <a href="https://github.com/huggingface/tokenizers">pre-processing code<
 I could also see Rust being used to deploy machine learning models, which is currently often done using C++.</p>
 <p>The complete Rust code for this blog post is available <a href="https://github.com/m-decoster/device-tensors">here</a>. You can discuss this blog post on <a href="https://www.reddit.com/r/rust/comments/hwzhx9/compile_time_cuda_device_checking_in_rust/">Reddit</a>.</p>
 <hr />
-<p><sup id="footnote1">(1)</sup> <code>.to(device)</code> is easy to forget when you're developing on a device without CUDA, and then deploying to a GPU server. <a href="#footnote1text">[Back to text]</a></p>
-<p><sup id="footnote2">(2)</sup> When you're writing deep learning code, most Python is just glue between libraries implemented in C(++), FORTRAN, CUDA, or some other low level language. <a href="#footnote2text">[Back to text]</a></p>
+<div class="footnote-definition" id="fn-1"><sup class="footnote-definition-label">1</sup>
+<p><code>.to(device)</code> is easy to forget when you're developing on a device without CUDA, and then deploying to a GPU server. <a href="#fnref-1-1">[Back to text]</a></p>
+</div>
+<div class="footnote-definition" id="fn-2"><sup class="footnote-definition-label">2</sup>
+<p>When you're writing deep learning code, most Python is just glue between libraries implemented in C(++), FORTRAN, CUDA, or some other low level language. <a href="#fnref-2-1">[Back to text]</a></p>
+</div>
 
 </article>
 
